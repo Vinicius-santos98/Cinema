@@ -1,4 +1,4 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateSessaoDto } from './create-sessao.dto';
+import { createZodDto } from 'nestjs-zod';
+import { CreateSessaoSchema } from './create-sessao.dto';
 
-export class UpdateSessaoDto extends PartialType(CreateSessaoDto) {}
+export class UpdateSessaoDto extends createZodDto(CreateSessaoSchema.partial()) {}

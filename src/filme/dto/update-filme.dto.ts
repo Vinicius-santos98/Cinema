@@ -1,4 +1,4 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateFilmeDto } from './create-filme.dto';
+import { createZodDto } from 'nestjs-zod';
+import { CreateFilmeSchema } from './create-filme.dto';
 
-export class UpdateFilmeDto extends PartialType(CreateFilmeDto) {}
+export class UpdateFilmeDto extends createZodDto(CreateFilmeSchema.partial()) {}

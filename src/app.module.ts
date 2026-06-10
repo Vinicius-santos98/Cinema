@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+import { ZodValidationPipe } from 'nestjs-zod';
 import { PrismaModule } from './prisma/prisma.module';
 import { FilmeModule } from './filme/filme.module';
 import { SalaModule } from './sala/sala.module';
-import { ClienteModule } from './cliente/cliente.module';
-import { FuncionarioModule } from './funcionario/funcionario.module';
 import { SessaoModule } from './sessao/sessao.module';
 import { IngressoModule } from './ingresso/ingresso.module';
 
@@ -12,10 +12,14 @@ import { IngressoModule } from './ingresso/ingresso.module';
     PrismaModule,
     FilmeModule,
     SalaModule,
-    ClienteModule,
-    FuncionarioModule,
     SessaoModule,
     IngressoModule,
+  ],
+  providers: [
+    {
+      provide: APP_PIPE,
+      useClass: ZodValidationPipe,
+    },
   ],
 })
 export class AppModule {}

@@ -1,22 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, Min, IsDateString } from 'class-validator';
+import { z } from 'zod';
+import { createZodDto } from 'nestjs-zod';
 
-export class CreateSessaoDto {
-  @ApiProperty({ example: 1 })
-  @IsInt()
-  @Min(1)
-  filmeId: number;
+export const CreateSessaoSchema = z.object({
+  filmeId: z.number().int().min(1),
+  salaId: z.number().int().min(1),
+  inicio: z.string().datetime({ offset: true }),
+  fim: z.string().datetime({ offset: true }),
+});
 
-  @ApiProperty({ example: 1 })
-  @IsInt()
-  @Min(1)
-  salaId: number;
-
-  @ApiProperty({ example: "2026-06-09T20:00:00.000Z" })
-  @IsDateString()
-  inicio: string;
-
-  @ApiProperty({ example: "2026-06-09T22:49:00.000Z" })
-  @IsDateString()
-  fim: string;
-}
+export class CreateSessaoDto extends createZodDto(CreateSessaoSchema) {}

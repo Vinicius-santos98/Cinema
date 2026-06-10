@@ -1,4 +1,4 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateIngressoDto } from './create-ingresso.dto';
+import { createZodDto } from 'nestjs-zod';
+import { CreateIngressoSchema } from './create-ingresso.dto';
 
-export class UpdateIngressoDto extends PartialType(CreateIngressoDto) {}
+export class UpdateIngressoDto extends createZodDto(CreateIngressoSchema.partial()) {}

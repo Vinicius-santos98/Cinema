@@ -24,28 +24,12 @@ model Filme {
 }
 
 model Sala {
-  id          Int      @id @default(autoincrement())
-  nome        String
-  capacidade  Int
-  criadoEm    DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  nome         String
+  capacidade   Int
+  criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
-  sessoes     Sessao[]
-}
-
-model Cliente {
-  id        Int        @id @default(autoincrement())
-  nome      String
-  cpf       String     @unique
-  criadoEm  DateTime   @default(now())
-  ingressos Ingresso[]
-}
-
-model Funcionario {
-  id        Int        @id @default(autoincrement())
-  nome      String
-  matricula String     @unique
-  criadoEm  DateTime   @default(now())
-  ingressos Ingresso[]
+  sessoes      Sessao[]
 }
 
 model Sessao {
@@ -66,14 +50,8 @@ model Ingresso {
   id             Int          @id @default(autoincrement())
   sessaoId       Int
   sessao         Sessao       @relation(fields: [sessaoId], references: [id], onDelete: Cascade)
-  clienteId      Int
-  cliente        Cliente      @relation(fields: [clienteId], references: [id], onDelete: Cascade)
-  funcionarioId  Int
-  funcionario    Funcionario  @relation(fields: [funcionarioId], references: [id], onDelete: Cascade)
   tipo           TipoIngresso @default(INTEIRA)
   dataHoraCompra DateTime     @default(now())
 
   @@index([sessaoId])
-  @@index([clienteId])
-  @@index([funcionarioId])
 }

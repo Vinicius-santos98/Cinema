@@ -1,14 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsInt, Min } from 'class-validator';
+import { z } from 'zod';
+import { createZodDto } from 'nestjs-zod';
 
-export class CreateSalaDto {
-  @ApiProperty({ example: "Sala 1" })
-  @IsString()
-  @IsNotEmpty()
-  nome: string;
+export const CreateSalaSchema = z.object({
+  nome: z.string().min(1, 'Nome é obrigatório'),
+  capacidade: z.number().int().min(1, 'Capacidade deve ser maior que 0'),
+});
 
-  @ApiProperty({ example: 120 })
-  @IsInt()
-  @Min(1)
-  capacidade: number;
-}
+export class CreateSalaDto extends createZodDto(CreateSalaSchema) {}
