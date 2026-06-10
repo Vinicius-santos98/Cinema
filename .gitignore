@@ -27,3 +27,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Node / NestJS / Prisma ###
+node_modules/
+dist/
+.env
+/src/generated/
